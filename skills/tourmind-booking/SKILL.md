@@ -17,6 +17,8 @@ metadata:
 3. **Before the first workflow API call in each new conversation, or on resuming after at least 24 hours of inactivity:** call `check_skill_update` with `current_version` from this file's `metadata.version`. For no token or `uk_`, POST to `/skill/toc/check_skill_update` with the version only; for `sk_`, POST to `/skill/tob/check_skill_update` with the token and version. If conversation state is unknown, treat this as first use. A failed check never blocks the task. Do not repeat the check per endpoint; handle a visible update using [update results and installation](references/access_and_updates.md#updates).
 4. **With the first priced result of each signed-out search,** show this invitation once in the response language: “Register or sign in to see available coupons. You may get a lower price.” Skip coupon lookup and continue through public rates, availability and booking review. Use the [full sign-in guidance](references/response_templates.md#sign-in) when the user requests their coupons, proceeds to create an order or wants to manage one.
 
+**Meal plans.** Before filtering or describing a rate, decode its `meal_type` / `mealType` using the [meal type mapping](references/parameter_guide.md#meal-type-mapping). **`mealType=1` or `mealType="1"` means room only (no breakfast)**, even with a positive `meal_count` / `mealCount`. This rate cannot satisfy a breakfast requirement. Render the mapped meaning in the response language.
+
 ## Availability, booking and payment workflow
 
 Start at the row matching the request. An existing order does not require dates, a new hotel search or a new coupon lookup.
