@@ -75,6 +75,13 @@ class RepositoryStructureTests(unittest.TestCase):
                     f"Broken local reference in {skill_name}: {target}",
                 )
 
+    def test_hotel_booking_review_includes_verified_meal_plan(self) -> None:
+        templates = SKILLS_ROOT / "tourmind-booking" / "references" / "response_templates.md"
+        content = templates.read_text(encoding="utf-8")
+        review_section = content.split('<a id="booking-review"></a>', 1)[1]
+        review_template = review_section.split("```markdown\n", 1)[1].split("\n```", 1)[0]
+        self.assertIn("| Meal plan | {verified_meal_summary} |", review_template.splitlines())
+
     def test_flight_runtime_documentation_is_english_only(self) -> None:
         cjk_pattern = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
         flight_dir = SKILLS_ROOT / "flight-booking-ai"

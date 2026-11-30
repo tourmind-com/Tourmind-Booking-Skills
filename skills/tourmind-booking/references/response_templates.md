@@ -153,6 +153,8 @@ End with a clear next action: the user can choose a room for final availability 
 
 ## Booking review
 
+Fill the `Meal plan` row from the **selected rate in the latest `check_room_availability` response** using the [meal type mapping](parameter_guide.md#meal-type-mapping). For `1` or `"1"`, show “Room only / no breakfast”. For a missing or unknown type, show “Meal type unspecified” and include any positive meal count. If the verified meal terms differ from what the user saw earlier, point out the difference before asking for confirmation.
+
 Display the following review using the latest verified quote and policy. A signed-out guest may review the pre-coupon price. Room selection alone is not confirmation. Use hotel detail for check-in/out times, instructions and explicit mandatory fees. For missing times say “Not provided by the hotel”. If no mandatory fees were disclosed, use “The hotel did not return any additional mandatory fee information.” Do not add prose fees numerically unless the amount and charging basis are unambiguous. Always show both occupancy rows; when there are no children show “0 children” and “Not applicable”.
 
 ```markdown
@@ -162,6 +164,7 @@ Display the following review using the latest verified quote and policy. A signe
 |---|---|
 | Hotel | {hotel_name} |
 | Room | {room_name} |
+| Meal plan | {verified_meal_summary} |
 | Check-in date | {check_in_date} |
 | Check-out date | {check_out_date} |
 | Check-in / check-out time | Check-in from {checkin_begin_time_or_not_provided}; check-out by {checkout_time_or_not_provided} |
