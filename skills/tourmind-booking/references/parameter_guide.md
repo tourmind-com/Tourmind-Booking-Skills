@@ -24,7 +24,7 @@ Read the credential according to the entry Skill; `{baseDir}/skill_token.txt` ho
 | Field | Type and meaning |
 |---|---|
 | `check_in_date`, `check_out_date` | `YYYY-MM-DD` strings. Checkout must be later than check-in. Resolve relative dates in the user's timezone; if the year is absent use the next future occurrence and disclose it. |
-| `adults`, `room_count` | Integers. Adults **per room**, default 1 if omitted; room count defaults to 1. Keep any stated counts. Disclose defaults. |
+| `adults`, `room_count` | Integers. Send adults **per room** and the room count established under the [occupancy rules](search_and_pricing.md#inputs). Disclose defaults. |
 | `children`, `children_ages` | Children per room (integer, default 0) and their ages (integer array, default `[]`). Exactly one age 0–17 per child. |
 
 Each room repeats the same configuration. For multiple rooms and only a party total, obtain the per-room breakdown. Mixed occupancy and `room_occupancies` are unsupported. For live rates resolve location and both dates first.
@@ -57,7 +57,7 @@ Use the current or explicitly requested response language. For `search_hotels.da
 
 Each heading below names an HTTP operation. Use the path for the active channel.
 
-[check_skill_update](#check_skill_update) · [search_location](#search_location) · [search_hotels](#search_hotels) · [get_hotel_detail](#get_hotel_detail) · [query_room_rates](#query_room_rates) · [batch_query_room_rates](#batch_query_room_rates) · [check_room_availability](#check_room_availability) · [query_available_coupons](#query_available_coupons) · [create_booking](#create_booking) · [query_booking](#query_booking) · [cancel_booking](#cancel_booking) · [pay_order](#pay_order)
+[check_skill_update](#check_skill_update) · [search_location](#search_location) · [search_hotels](#search_hotels) · [get_hotel_detail](#get_hotel_detail) · [query_room_rates](#query_room_rates) · [batch_query_room_rates](#batch_query_room_rates) · [query_ota_hotel_rates](ota_price_comparison.md) · [check_room_availability](#check_room_availability) · [query_available_coupons](#query_available_coupons) · [create_booking](#create_booking) · [query_booking](#query_booking) · [cancel_booking](#cancel_booking) · [pay_order](#pay_order)
 
 <a id="check_skill_update"></a>
 ### `check_skill_update`
