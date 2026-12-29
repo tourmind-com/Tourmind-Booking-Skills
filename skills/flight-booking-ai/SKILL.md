@@ -3,7 +3,7 @@ name: flight-booking-ai
 description: Use when a user wants to resolve airports, search live flight offers, verify a selected airfare, create a flight booking, query a flight order, or safely create or query a third-party payment through TourMind.
 metadata:
   author: TourMind
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Flight Booking AI

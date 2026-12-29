@@ -75,7 +75,11 @@ Display currency: {display_currency}
 Why it matches: {reason_1}; {reason_2}; {optional_reason_3}.
 
 Address: {address}
+
+{hotel_ota_comparison}
 ```
+
+For each displayed match, fill `{hotel_ota_comparison}` with [that hotel’s comparison](ota_price_comparison.md) in `{display_currency}`. Omit the placeholder when comparison is skipped or unavailable.
 
 Immediately below the final displayed hotel, include the localized equivalent of this note:
 
@@ -121,7 +125,7 @@ Adjust the sentence when fewer than five qualify or when all results are already
 
 ## Hotel and room details
 
-Show the selected hotel’s summary, images and matching live quotes together. Include the hero image (see hotel-list rules), address, stars, distance, check-in/out and facilities. Show a fee summary only if a fee was returned or the user asks. After [comparing](search_and_pricing.md#compare), list up to five distinct room products by default in the requested order and offer the rest. Use the same price labels and search-wide invitation as the hotel list. For every product, render:
+Answer the original question first. Show the selected hotel’s summary, images and matching live quotes together, with [one comparison for this hotel](ota_price_comparison.md) above the room options. Include the hero image (see hotel-list rules), address, stars, distance, check-in/out and facilities. Show a fee summary only if a fee was returned or the user asks. After [comparing](search_and_pricing.md#compare), list up to five distinct room products by default in the requested order and offer the rest. Use the same price labels and search-wide invitation as the hotel list. For every product, render:
 
 If `query_room_rates.data.web_url` exists, include it as a clickable read-only hotel and room-rate page. The linked page only displays hotel details and room quotes. It does not support price verification, booking, payment, `/book/*`, order management, finance or account management. Continue those actions in the current conversation through the Skill APIs. If no link is returned, continue with the room-rate response and do not require sign-in.
 
